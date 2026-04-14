@@ -1,0 +1,97 @@
+using Microsoft.AspNetCore.Mvc;
+using System.Numerics;
+using Task__Seachien_12_.Data;
+using Task__Seachien_12_.Models;
+using Task__Seachien_12_.ViewModels;
+
+namespace Task__Seachien_12_.Controllers
+{
+    public class MakeAppoinmentController : Controller
+    {
+        ApplicationDbContext _context = new ApplicationDbContext();
+        [HttpGet]
+        public IActionResult MakeAppoinment(int id)
+        {
+           
+           var doctor = _context.Doctors.FirstOrDefault(d => d.Id == id);
+
+
+           var model = new AppointmentViewModel
+           {
+              DoctorId = doctor.Id,
+              DoctorName = doctor.Name
+           };
+           return View(model);
+        }
+        [HttpPost]
+        public IActionResult MakeAppoinment(AppointmentViewModel model)
+        {
+
+            var doctor = _context.Doctors.FirstOrDefault(d => d.Id == model.DoctorId);
+            if (doctor == null) return NotFound();
+
+            var app = new Appointment
+            {
+                PatientName = model.PatientName,
+                Date = model.Date,
+                Time = model.Time,
+                DoctorId = doctor.Id
+            };
+
+            _context.Appointments.Add(app);
+            _context.SaveChanges();
+
+           
+            TempData["SuccessMessage"] = $"Appointment booked successfully with Dr {doctor.Name} on {model.Date:yyyy-MM-dd} at {model.Time}";
+
+            
+            model.DoctorName = doctor.Name;
+            return View(model); 
+        }
+    }
+    
+}
+
+
+@model Task__Seachien_12_.ViewModels.AppointmentViewModel
+
+<h1>
+    @if (!string.IsNullOrEmpty(Model.DoctorName))
+    {
+        <text>Make Appointment With Dr @Model.DoctorName</text>
+    }
+    else
+    {
+        <text>Doctor not found</text>
+    }
+</h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<form asp-action="MakeAppoinment" asp-controller="MakeAppoinment" method="post">
+    <input type="hidden" asp-for="DoctorId" />
+    <input type="hidden" asp-for="DoctorName" />
+    <div class="mb-3">
+        <label class="form-label">Patient Name</label>
+        <input asp-for="PatientName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Date</label>
+        <input asp-for="Date" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Time</label>
+        <input asp-for="Time" type="time" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+

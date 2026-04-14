@@ -1,0 +1,313 @@
+// system (school).cpp : This file contains the 'main' function. Program execution begins and ends there.
+//
+
+#include <iostream>
+using namespace std;
+
+class student
+{
+private:
+    string name [5];
+    string SecondName[5];
+    string address[5];
+    char number[11];
+    short age[5];
+    int couent = 0;
+    int id;
+public:
+
+    void setups()
+    {
+        cout << "Enter Name        : ";
+        cin >> name[couent];
+        cout << "Enter Second Name : ";
+        cin >> SecondName[couent];
+        cout << "Enter Address     : ";
+        cin >> address[couent];
+        cout << "Enter age         : ";
+        cin >> age[couent];
+        cout << "Enter number      : ";
+        for (int i = 0; i < 11; i++)
+        {
+            cin >> number[i];
+        }
+        couent++;
+        cout << "Done To Save All Information" << endl;
+        cout << "=================" << endl;
+    }
+
+    void SearchStudent()
+    {
+        cout << "Enter Id : ";
+        cin >> id;
+        if (id >= 0 && id < couent)
+        {
+            cout << "Name        : " << name[id] << endl;
+            cout << "Second Name : " << SecondName[id] << endl;
+            cout << "Age         : " << age[id] << endl;
+            cout << "Address : " << address[id] << endl;
+            cout << "Number : "; 
+            for (int i = 0; i < 11; i++)
+            {
+                cout << number[i];
+            }
+        }
+        cout <<  endl;
+        cout << "This All Information For Him" << endl;
+        cout << "=================" << endl;
+    }
+
+    void EditStudent()
+    {
+        short chose;
+        cout << "Enter Id : ";
+        cin >> id;
+        if (id >= 0 && id < couent)
+        {
+            cout << "1 - Edit Name" << endl;
+            cout << "2 - Edit Second Name" << endl;
+            cout << "3 - Edit Age" << endl;
+            cout << "4 - Edit Address" << endl;
+            cout << "5 - Edit Number" << endl;
+            cout << "chose : ";
+            cin >> chose;
+
+            if (chose == 1)
+            {
+                cout << "Enter New Name : ";
+                cin >> name[id]  ;
+            }
+            else if (chose == 2)
+            {
+                cout << "Enter New Second Name : ";
+                cin >> SecondName[id];
+            }
+            else if (chose == 3)
+            {
+                cout << "Enter New Age : ";
+                cin >> age[id];
+            }
+            else if (chose == 4)
+            {
+                cout << "Enter New Address : ";
+                cin >> address[id];
+            }
+            else if (chose == 5)
+            {
+                cout << "Enter New Number : ";
+                for (int i = 0; i < 11; i++)
+                {
+                    cin >> number[i];
+                }
+            }
+        }
+        cout << "Done Edit" << endl;
+        cout << "=================" << endl;
+    }
+
+    void display()
+    {
+        for (int i = 0; i < couent; i++)
+        {
+            cout << "Name        : " << name[i] << endl;
+            cout << "Second Name : " << SecondName[i] << endl;
+            cout << "Age         : " << age[i] << endl;
+            cout << "Address     : " << address[i] << endl;
+            cout << "Number      : ";
+            for (int i = 0; i < 11; i++)
+            {
+                cout << number[i];
+            }
+            cout << endl;
+            cout << "==========" << endl;
+        }
+        cout << "Good By" << endl;
+        cout << "=================" << endl;
+    }
+};
+
+class teacher
+{
+private:
+    string name[5];
+    string SecondName[5];
+    string address[5];
+    char number[11];
+    short age[5];
+    int couent = 0;
+    int id;
+public:
+
+    void setups()
+    {
+        cout << "Enter Name        : ";
+        cin >> name[couent];
+        cout << "Enter Second Name : ";
+        cin >> SecondName[couent];
+        cout << "Enter Address     : ";
+        cin >> address[couent];
+        cout << "Enter age         : ";
+        cin >> age[couent];
+        cout << "Enter number      : ";
+        for (int i = 0; i < 11; i++)
+        {
+            cin >> number[i];
+        }
+        couent++;
+        cout << "Done To Save All Information" << endl;
+        cout << "=================" << endl;
+    }
+
+    void SearchTeacher()
+    {
+        cout << "Enter Id : ";
+        cin >> id;
+        if (id >= 0 && id < couent)
+        {
+            cout << "Name        : " << name[id] << endl;
+            cout << "Second Name : " << SecondName[id] << endl;
+            cout << "Age         : " << age[id] << endl;
+            cout << "Address     : " << address[id] << endl;
+            cout << "Number      : ";
+            for (int i = 0; i < 11; i++)
+            {
+                cout << number[i];
+            }
+        }
+        cout << endl;
+        cout << "This All Information For Him" << endl;
+        cout << "=================" << endl;
+    }
+
+    void EditTeacher()
+    {
+        short chose;
+        cout << "Enter Id : ";
+        cin >> id;
+        if (id >= 0 && id < couent)
+        {
+            cout << "1 - Edit Name" << endl;
+            cout << "2 - Edit Second Name" << endl;
+            cout << "3 - Edit Age" << endl;
+            cout << "4 - Edit Address" << endl;
+            cout << "5 - Edit Number" << endl;
+            cout << "chose : ";
+            cin >> chose;
+
+            if (chose == 1)
+            {
+                cout << "Enter New Name : ";
+                cin >> name[id];
+            }
+            else if (chose == 2)
+            {
+                cout << "Enter New Second Name : ";
+                cin >> SecondName[id];
+            }
+            else if (chose == 3)
+            {
+                cout << "Enter New Age : ";
+                cin >> age[id];
+            }
+            else if (chose == 4)
+            {
+                cout << "Enter New Address : ";
+                cin >> address[id];
+            }
+            else if (chose == 5)
+            {
+                cout << "Enter New Number : ";
+                for (int i = 0; i < 11; i++)
+                {
+                    cin >> number[i];
+                }
+            }
+        }
+        cout << "Done Edit" << endl;
+        cout << "=================" << endl;
+    }
+
+    void display()
+    {
+        for (int i = 0; i < couent; i++)
+        {
+            cout << "Name        : " << name[i] << endl;
+            cout << "Second Name : " << SecondName[i] << endl;
+            cout << "Age         : " << age[i] << endl;
+            cout << "Address     : " << address[i] << endl;
+            cout << "Number      : ";
+            for (int i = 0; i < 11; i++)
+            {
+                cout << number[i];
+            }
+            cout << endl;
+            cout << "==========" << endl;
+        }
+        cout << "Good By" << endl;
+        cout << "=================" << endl;
+    }
+};
+
+int main()
+{
+
+    student s;
+    teacher t;
+    short chose;
+
+    do
+    {
+        cout << "1 - Setup Student" << endl;
+        cout << "2 - Search Student" << endl;
+        cout << "3 - Edit Student" << endl;
+        cout << "4 - display Student" << endl;
+        cout << "5 - Setup Teaher" << endl;
+        cout << "6 - Search Teaher" << endl;
+        cout << "7 - Edit Teaher" << endl;
+        cout << "8 - display Teaher" << endl;
+        cout << "0 -Exit" << endl;
+        cout << "chose : ";
+        cin >> chose;
+
+        if (chose == 1)
+        {
+            s.setups();
+        }
+        else if (chose == 2)
+        {
+            s.SearchStudent();
+        }
+        else if (chose == 3)
+        {
+            s.EditStudent();
+        }
+        else if (chose == 4)
+        {
+            s.display();
+        }
+        else if (chose == 5)
+        {
+            t.setups();
+        }
+        else if (chose == 6)
+        {
+            t.SearchTeacher();
+        }
+        else if (chose == 7)
+        {
+            t.EditTeacher();
+        }
+        else if (chose == 8)
+        {
+            t.display();
+        }
+        else if (chose == 0)
+        {
+            cout << "Thanks See You Soon" << endl;
+        }
+
+    } while (chose != 0);
+    cout << "Good By" << endl;
+
+    return 0;
+}

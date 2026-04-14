@@ -1,0 +1,97 @@
+﻿@model IEnumerable<Task_13_ToDoListApp_.Models.Todoitem>
+
+@{
+    ViewData["Title"] = "TodoItem List";
+}
+
+<div class="container">
+    <h2 class="my-3">TodoItem List</h2>
+
+    <a asp-action="Create" class="btn btn-primary mb-3">Add New Task</a>
+
+    <form method="get" class="mb-3 d-flex gap-2">
+        <input type="date" name="searchDeadline" class="form-control w-auto" />
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>DeadLine</th>
+                <th>File</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.Description</td>
+                    <td>@item.DeadLine</td>
+
+                    
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.FilePath))
+                        {
+                            <a href="/Dolist/Home/Download"
+                                   class="btn btn-sm btn-success ms-2">
+                                Download
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No File</span>
+                        }
+                    </td>
+
+                   
+                    <td>
+                        <a href="/Dolist/Home/Edit/@item.Id" class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a href="#"
+                               data-url="/Dolist/Home/Delete/@item.Id"
+                               class="btn btn-danger btn-sm btn-delete">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    document.querySelectorAll('.btn-delete').forEach(button => {
+    button.addEventListener('click', function (e) {
+    e.preventDefault();
+
+    const url = this.getAttribute('data-url');
+
+    Swal.fire({
+    title: 'Are you sure?',
+    text: "This task will be deleted!",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#d33',
+    cancelButtonColor: '#3085d6',
+    confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+    if (result.isConfirmed) {
+    window.location.href = url;
+    }
+    });
+    });
+    });
+</script>

@@ -1,0 +1,44 @@
+﻿@model Todoitem
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Task</title>
+</head>
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+<body>
+    <h2>Create Task</h2>
+    <form action="Create" controller="Controllers" method="post" enctype="multipart/form-data">
+        
+        <!-- Title -->
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" name="Title" class="form-control" />
+        </div>
+        
+        
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea id="description" name="Description" rows="4" cols="50" class="form-control"></textarea>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">DeadLine</label>
+            <input type="date" name="DeadLine" class="form-control" />
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">File</label>
+            <input type="file" id="file" name="file" class="form-control">
+        </div>
+        
+       
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</body>
+</html>
