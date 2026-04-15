@@ -9,8 +9,8 @@
 
     <a asp-action="Create" class="btn btn-primary mb-3">Add New Task</a>
 
-    <form method="get" class="mb-3 d-flex gap-2">
-        <input type="date" name="searchDeadline" class="form-control w-auto" />
+    <form method="get" asp-action="Search" class="mb-3 d-flex gap-2">
+        <input type="date" name="deadline" class="form-control w-auto" />
         <button type="submit" class="btn btn-primary">Search</button>
     </form>
 
@@ -38,7 +38,7 @@
                     <td>
                         @if (!string.IsNullOrEmpty(item.FilePath))
                         {
-                            <a href="/Dolist/Home/Download"
+                            <a href="/Images/@item.FilePath" download
                                    class="btn btn-sm btn-success ms-2">
                                 Download
                             </a>
@@ -49,7 +49,6 @@
                         }
                     </td>
 
-                   
                     <td>
                         <a href="/Dolist/Home/Edit/@item.Id" class="btn btn-warning btn-sm">
                             Edit
@@ -71,6 +70,19 @@
 
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@if (TempData["Success"] != null)
+{
+    <script>
+        Swal.fire({
+        position: "top-end",
+        icon: "success",
+        title: "@TempData["Success"]",
+        showConfirmButton: false,
+        timer: 1500
+        });
+    </script>
+}
 
 <script>
     document.querySelectorAll('.btn-delete').forEach(button => {

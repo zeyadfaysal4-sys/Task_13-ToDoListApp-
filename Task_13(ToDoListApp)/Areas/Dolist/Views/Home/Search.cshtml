@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Task</title>
+</head>
+
+<body>
+    <h2>Search Task</h2>
+    <form asp-action="Search" method="get">
+
+        <div class="mb-3">
+            <label>Title</label>
+            <input type="text" name="title" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Description</label>
+            <input type="text" name="description" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>DeadLine</label>
+            <input type="date" name="deadline" class="form-control" />
+        </div>
+
+        <button class="btn btn-primary">Search</button>
+       
+    </form>
+   
+</body>
+</html>

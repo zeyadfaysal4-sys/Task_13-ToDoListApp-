@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Task_13_ToDoListApp_.Data;
 using Task_13_ToDoListApp_.Models;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Task_13_ToDoListApp_.Areas.Dolist.Controllers
 {
@@ -38,6 +39,7 @@ namespace Task_13_ToDoListApp_.Areas.Dolist.Controllers
             }
             _context.ToDoItems.Add(model);
             _context.SaveChanges();
+            TempData["Success"] = "Saved Successfully";
             return RedirectToAction(nameof(Index));
         }
         [HttpGet]
@@ -96,5 +98,22 @@ namespace Task_13_ToDoListApp_.Areas.Dolist.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+        [HttpGet]
+        public IActionResult Search(string title, string description, DateTime? deadline)
+        {
+            var data = _context.ToDoItems.AsQueryable();
+
+            if (!string.IsNullOrEmpty(title))
+                data = data.Where(x => x.Title.Contains(title));
+
+            if (!string.IsNullOrEmpty(description))
+                data = data.Where(x => x.Description.Contains(description));
+
+            if (deadline.HasValue)
+                data = data.Where(x => x.DeadLine.Date == deadline.Value.Date);
+
+            return View("Index", data.ToList());
+        }
+    
     }
 }
